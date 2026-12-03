@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PartRepository extends JpaRepository<Part, Long> {
-    Optional<Part> findByArt(String art);
-    List<Part> findAllByArtContainingIgnoreCase(String art);
     List<Part> findAllByBrand(Brand brand);
     List<Part> findAllByCategory(Category category);
+    Optional<Part> findByBrandAndArticle(Brand brand, String article);
+
 }

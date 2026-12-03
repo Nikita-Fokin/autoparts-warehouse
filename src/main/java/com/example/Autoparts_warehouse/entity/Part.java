@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,6 +25,7 @@ public class Part {
     private Long id;
 
     @Enumerated(EnumType.STRING)
+    @NotNull
     private Category category;
 
     @Enumerated(EnumType.STRING)
@@ -31,13 +33,15 @@ public class Part {
     private Brand brand;
 
     @DecimalMin("0.00")
+    @NotNull
     private BigDecimal price;
 
     @NotBlank
-    private String art;
+    private String article;
 
     @NotNull
-    private Integer count;
+    @PositiveOrZero
+    private Integer quantity;
 
     private String location;
 
